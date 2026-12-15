@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Fashion Fit & Stylist</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin-top: 0.75rem; font-weight: bold; }
+    input, textarea, button { width: 100%; padding: 0.6rem; margin-top: 0.25rem; box-sizing: border-box; }
+    .actions { display: flex; gap: 0.75rem; margin-top: 1rem; }
+    .actions button { margin-top: 0; cursor: pointer; font-weight: bold; }
+    .btn-secondary { background: #f3f4f6; border: 1px solid #d1d5db; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+    .item { display: flex; gap: 1rem; align-items: flex-start; border-top: 1px solid #eee; padding-top: 0.75rem; margin-top: 0.75rem; }
+    .item img { width: 84px; height: 104px; object-fit: cover; border-radius: 6px; border: 1px solid #e5e7eb; flex-shrink: 0; }
+    .meta { font-size: 0.92rem; color: #374151; margin-top: 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1>AI Fashion Fit & Stylist</h1>
+
+  <form id="stylist-form">
+    <label for="user_request">Occasion / Style Request</label>
+    <textarea id="user_request" name="user_request" rows="2" required>Outfit for an outdoor wedding guest</textarea>
+
+    <label for="total_budget">Budget (NGN)</label>
+    <input id="total_budget" name="total_budget" type="number" min="1" value="60000" required />
+
+    <label for="height_cm">Your Height (cm) — optional if no photo</label>
+    <input id="height_cm" name="height_cm" type="number" step="0.1" min="100" max="250" placeholder="168" />
+
+    <label for="image">Full-Body Photo — optional</label>
+    <input id="image" name="image" type="file" accept="image/*" />
+
+    <div class="actions">
+      <button type="submit">Get Fit & Outfit Recommendation</button>
+      <button type="button" id="clear-btn" class="btn-secondary">Clear / Reset</button>
+    </div>
+  </form>
+
+  <div id="output" class="card" style="display:none;"></div>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000";
+    const form = document.getElementById("stylist-form");
+    const clearBtn = document.getElementById("clear-btn");
+    const output = document.getElementById("output");
+
+    function resolveImageUrl(imagePath) {
+      if (!imagePath) return "";
+      if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
+        return imagePath;
+      }
+      const normalized = imagePath.replace(/^\/+/, "");
+      return `${API_BASE}/${normalized}`;
+    }
+
+    function formatDeltas(deltas) {
+      if (!deltas || Object.keys(deltas).length === 0) return "None (OS / standard)";
+      return Object.entries(deltas)
+        .map(([dim, val]) => `${dim}: ${val > 0 ? `+${val}` : val} cm`)
+        .join(", ");
+    }
+
+    clearBtn.addEventListener("click", () => {
+      form.reset();
+      output.innerHTML = "";
+      output.style.display = "none";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      output.style.display = "block";
+      output.innerHTML = "<p>Analyzing fit and styling your outfit...</p>";
+
+      const formData = new FormData();
+      formData.append("user_request", document.getElementById("user_request").value);
+      formData.append("total_budget", document.getElementById("total_budget").value);
+
+      const heightVal = document.getElementById("height_cm").value;
+      const imageFile = document.getElementById("image").files[0];
+
+      if (heightVal) formData.append("height_cm", heightVal);
+      if (imageFile) formData.append("image", imageFile);
+
+      try {
+        const res = await fetch(`${API_BASE}/api/outfit-recommendation`, {
+          method: "POST",
+          body: formData,
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          output.innerHTML = `<p style="color:#b91c1c;"><strong>Error:</strong> ${data.detail || "Request failed"}</p>`;
+          return;
+        }
+
+        const meas = data.fit_profile?.measurements_cm;
+        const measHtml = meas
+          ? `<p><strong>Estimated Measurements (cm):</strong> Chest ${meas.chest}, Waist ${meas.waist}, Hip ${meas.hip}, Shoulder ${meas.shoulder_width}</p>`
+          : "<p><em>No body photo provided — size chart general guidance only.</em></p>";
+
+        const itemsHtml = (data.selected_items || []).map((item) => {
+          const fe = item.fit_evaluation || {};
+          const imgSrc = resolveImageUrl(item.image_path);
+          const imgTag = imgSrc
+            ? `<img src="${imgSrc}" alt="${item.name}" onerror="this.style.display='none'" />`
+            : "";
+
+          return `
+            <div class="item">
+              ${imgTag}
+              <div>
+                <strong>${item.name}</strong> (${item.id}) — ₦${Number(item.price).toLocaleString()}<br/>
+                <div class="meta"><strong>Fabric:</strong> ${item.fabric || "N/A"}</div>
+                <div class="meta"><strong>Recommended Size:</strong> <strong>${fe.recommended_size || "N/A"}</strong> (${fe.fit_status || "n/a"})</div>
+                <div class="meta"><strong>Dimension Deltas:</strong> ${formatDeltas(fe.dimension_deltas)}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        output.innerHTML = `
+          <h3>Total: ₦${Number(data.total_price || 0).toLocaleString()} ${data.currency || "NGN"}</h3>
+          ${measHtml}
+          <p><strong>Fit Note:</strong> ${data.custom_fit_note || ""}</p>
+          <p><strong>Styling Advice:</strong> ${data.styling_advice || ""}</p>
+          <h4>Selected Items</h4>
+          ${itemsHtml || "<p>No items selected.</p>"}
+        `;
+      } catch (err) {
+        output.innerHTML = `<p style="color:#b91c1c;">Network error: ${err.message}</p>`;
+      }
+    });
+  </script>
+</body>
+</html>
