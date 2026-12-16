@@ -3,6 +3,7 @@ import os
 import tempfile
 from pathlib import Path
 from typing import Any
+from fastapi import Response
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -101,7 +102,6 @@ def get_catalog(
         "items": items,
     }
 
-
 @app.post("/api/outfit-recommendation")
 async def outfit_recommendation(
     user_request: str = Form(...),
@@ -112,7 +112,8 @@ async def outfit_recommendation(
     if total_budget <= 0:
         raise HTTPException(status_code=400, detail="total_budget must be greater than 0.")
 
-    if (image is not None and height_cm is None) or (image is None and height_cm is not None):
+    has_image = image is not None and bool(image.filename)
+    if has_image != (height_cm is not None):
         raise HTTPException(
             status_code=400,
             detail="Provide both image and height_cm together, or neither.",
@@ -123,7 +124,7 @@ async def outfit_recommendation(
 
     try:
         profile: dict[str, Any] | None = None
-        if image is not None and height_cm is not None:
+        if has_image and height_cm is not None:
             suffix = os.path.splitext(image.filename or "upload.jpg")[1] or ".jpg"
             with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
                 content = await image.read()
@@ -135,6 +136,8 @@ async def outfit_recommendation(
         result = agent.build_outfit(
             user_request=user_request,
             total_budget=total_budget,
+            image_path=temp_path,
+            height_cm=height_cm,
             existing_profile=profile,
         )
         return {
@@ -146,3 +149,7 @@ async def outfit_recommendation(
     finally:
         if temp_path and os.path.exists(temp_path):
             os.remove(temp_path)
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return Response(status_code=204)
