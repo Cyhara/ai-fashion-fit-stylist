@@ -116,3 +116,49 @@ def test_outfit_recommendation_enforces_budget_cap(monkeypatch):
     payload = response.json()
     assert payload["total_price"] <= 50000
     assert [item["id"] for item in payload["selected_items"]] == ["CF-001"]
+
+def test_get_catalog_supports_filters(monkeypatch):
+    sample_items = [
+        {
+            "id": "CF-001",
+            "name": "Ankara Midi Dress",
+            "category": "Dresses",
+            "fabric": "100% Cotton Ankara (Non-Stretch)",
+            "price": 28000,
+            "image_path": "data/images/image1.jpeg",
+        },
+        {
+            "id": "CF-002",
+            "name": "Floral Organza Dress",
+            "category": "Dresses",
+            "fabric": "Silk Organza",
+            "price": 25000,
+            "image_path": "data/images/image2.jpeg",
+        },
+        {
+            "id": "CF-010",
+            "name": "Lightweight Poplin Trench Duster",
+            "category": "Outerwear",
+            "fabric": "Crisp Cotton Poplin",
+            "price": 45000,
+            "image_path": "data/images/image3.jpeg",
+        },
+    ]
+    monkeypatch.setattr(api, "_load_catalog_items", lambda: sample_items)
+
+    # 1. Unfiltered catalog
+    res_all = client.get("/api/catalog")
+    assert res_all.status_code == 200
+    assert res_all.json()["count"] == 3
+
+    # 2. Category + max_price filter
+    res_filtered = client.get("/api/catalog", params={"category": "Dresses", "max_price": 26000})
+    assert res_filtered.status_code == 200
+    payload = res_filtered.json()
+    assert payload["count"] == 1
+    assert payload["items"][0]["id"] == "CF-002"
+
+    # 3. Search filter
+    res_search = client.get("/api/catalog", params={"search": "poplin"})
+    assert res_search.status_code == 200
+    assert [it["id"] for it in res_search.json()["items"]] == ["CF-010"]

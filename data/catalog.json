@@ -1,0 +1,428 @@
+[
+  {
+    "id": "CF-001",
+    "name": "Ankara Midi Dress",
+    "category": "dress",
+    "price": 28000,
+    "currency": "NGN",
+    "fabric": "100% Cotton Wax Print",
+    "stretch": "none",
+    "occasion": [
+      "wedding guest",
+      "church",
+      "semi-formal",
+      "cultural event"
+    ],
+    "color_palette": [
+      "royal blue",
+      "gold",
+      "burnt orange"
+    ],
+    "in_stock": true,
+    "custom_tailoring_available": true,
+    "image_path": "data/images/image1.jpeg",
+    "description": "Structured A-line Ankara midi dress with a fitted bodice, puff sleeves, and concealed back zip.",
+    "size_chart_cm": {
+      "S": {
+        "chest": 86,
+        "waist": 70,
+        "hip": 94
+      },
+      "M": {
+        "chest": 92,
+        "waist": 76,
+        "hip": 100
+      },
+      "L": {
+        "chest": 98,
+        "waist": 82,
+        "hip": 106
+      }
+    }
+  },
+  {
+    "id": "CF-002",
+    "name": "Floral Organza Dress",
+    "category": "dress",
+    "price": 25000,
+    "currency": "NGN",
+    "fabric": "Silk-Blend Organza with Satin Lining",
+    "stretch": "low",
+    "occasion": [
+      "garden party",
+      "brunch",
+      "wedding guest",
+      "birthday"
+    ],
+    "color_palette": [
+      "blush pink",
+      "sage green",
+      "ivory"
+    ],
+    "in_stock": true,
+    "custom_tailoring_available": true,
+    "image_path": "data/images/image2.jpeg",
+    "description": "Flowy sheer floral organza midi dress with a sweetheart neckline and lined bodice.",
+    "size_chart_cm": {
+      "S": {
+        "chest": 85,
+        "waist": 68,
+        "hip": 94
+      },
+      "M": {
+        "chest": 91,
+        "waist": 74,
+        "hip": 100
+      },
+      "L": {
+        "chest": 97,
+        "waist": 80,
+        "hip": 106
+      }
+    }
+  },
+  {
+    "id": "CF-003",
+    "name": "Structured Gold Beaded Clutch",
+    "category": "bag",
+    "price": 12000,
+    "currency": "NGN",
+    "fabric": "Hand-beaded Satin & Brass Frame",
+    "stretch": "none",
+    "occasion": [
+      "wedding guest",
+      "evening",
+      "semi-formal",
+      "cultural event"
+    ],
+    "color_palette": [
+      "metallic gold",
+      "champagne"
+    ],
+    "in_stock": true,
+    "custom_tailoring_available": false,
+    "image_path": "data/images/image3.jpeg",
+    "description": "Compact evening clutch with detachable chain strap that pairs effortlessly with warm and jewel-toned outfits.",
+    "size_chart_cm": {}
+  },
+  {
+    "id": "CF-004",
+    "name": "Nude Block-Heel Strappy Sandals",
+    "category": "footwear",
+    "price": 16500,
+    "currency": "NGN",
+    "fabric": "Faux Suede",
+    "stretch": "none",
+    "occasion": [
+      "wedding guest",
+      "brunch",
+      "garden party",
+      "church",
+      "semi-formal"
+    ],
+    "color_palette": [
+      "warm nude",
+      "tan"
+    ],
+    "in_stock": true,
+    "custom_tailoring_available": false,
+    "image_path": "data/images/image4.jpeg",
+    "description": "Comfortable 2.5-inch block-heel sandals designed for outdoor and indoor events.",
+    "size_chart_cm": {}
+  },
+  {
+    "id": "CF-005",
+    "name": "Adire & Asoke Two-Piece Co-ord Set",
+    "category": "two-piece set",
+    "price": 45000,
+    "currency": "NGN",
+    "fabric": "Hand-Dyed Cotton Adire & Woven Asoke Trim",
+    "stretch": "none",
+    "occasion": [
+      "wedding guest",
+      "cultural event",
+      "brunch",
+      "birthday"
+    ],
+    "color_palette": [
+      "indigo",
+      "cream",
+      "ochre"
+    ],
+    "in_stock": true,
+    "custom_tailoring_available": true,
+    "image_path": "data/images/image5.jpeg",
+    "description": "Cropped boxy top paired with a high-waisted wide-leg trouser with side pockets.",
+    "size_chart_cm": {
+      "S": {
+        "chest": 86,
+        "waist": 69,
+        "hip": 96
+      },
+      "M": {
+        "chest": 92,
+        "waist": 75,
+        "hip": 102
+      },
+      "L": {
+        "chest": 98,
+        "waist": 81,
+        "hip": 108
+      },
+      "XL": {
+        "chest": 105,
+        "waist": 88,
+        "hip": 115
+      }
+    }
+  },
+  {
+    "id": "CF-006",
+    "name": "Linen Blend Blazer & Skirt Two-Piece",
+    "category": "two-piece set",
+    "price": 38000,
+    "currency": "NGN",
+    "fabric": "55% Linen, 42% Viscose, 3% Elastane",
+    "stretch": "low",
+    "occasion": [
+      "office",
+      "brunch",
+      "smart casual",
+      "semi-formal"
+    ],
+    "color_palette": [
+      "sand beige",
+      "off-white"
+    ],
+    "in_stock": true,
+    "custom_tailoring_available": true,
+    "image_path": "data/images/image6.jpeg",
+    "description": "Single-breasted tailored blazer with a matching straight midi skirt for warm-weather workdays or daytime events.",
+    "size_chart_cm": {
+      "S": {
+        "chest": 87,
+        "waist": 70,
+        "hip": 95
+      },
+      "M": {
+        "chest": 93,
+        "waist": 76,
+        "hip": 101
+      },
+      "L": {
+        "chest": 99,
+        "waist": 82,
+        "hip": 107
+      }
+    }
+  },
+  {
+    "id": "CF-007",
+    "name": "Ribbed Knit Crop & Midi Skirt Set",
+    "category": "two-piece set",
+    "price": 24000,
+    "currency": "NGN",
+    "fabric": "Fine Ribbed Cotton-Spandex Knit",
+    "stretch": "high",
+    "occasion": [
+      "casual",
+      "brunch",
+      "travel",
+      "birthday"
+    ],
+    "color_palette": [
+      "espresso brown",
+      "caramel"
+    ],
+    "in_stock": true,
+    "custom_tailoring_available": false,
+    "image_path": "data/images/image7.jpeg",
+    "description": "Form-hugging ribbed knit set with a scoop-neck short-sleeve top and high-waist column midi skirt.",
+    "size_chart_cm": {
+      "S": {
+        "chest": 84,
+        "waist": 66,
+        "hip": 92
+      },
+      "M": {
+        "chest": 90,
+        "waist": 72,
+        "hip": 98
+      },
+      "L": {
+        "chest": 96,
+        "waist": 78,
+        "hip": 104
+      }
+    }
+  },
+  {
+    "id": "CF-008",
+    "name": "Satin Wrap Maxi Dress",
+    "category": "dress",
+    "price": 32000,
+    "currency": "NGN",
+    "fabric": "Heavy Matte Charmeuse Satin",
+    "stretch": "low",
+    "occasion": [
+      "evening",
+      "wedding guest",
+      "dinner date",
+      "birthday"
+    ],
+    "color_palette": [
+      "emerald green",
+      "gold"
+    ],
+    "in_stock": true,
+    "custom_tailoring_available": true,
+    "image_path": "data/images/image8.jpeg",
+    "description": "Fluid floor-sweeping satin wrap dress with adjustable waist tie and bishop sleeves.",
+    "size_chart_cm": {
+      "S": {
+        "chest": 86,
+        "waist": 68,
+        "hip": 96
+      },
+      "M": {
+        "chest": 92,
+        "waist": 74,
+        "hip": 102
+      },
+      "L": {
+        "chest": 98,
+        "waist": 80,
+        "hip": 108
+      }
+    }
+  },
+  {
+    "id": "CF-009",
+    "name": "Cropped Boucle Jacket",
+    "category": "outerwear",
+    "price": 34000,
+    "currency": "NGN",
+    "fabric": "Textured Polyester-Cotton Boucle with Lining",
+    "stretch": "none",
+    "occasion": [
+      "office",
+      "church",
+      "semi-formal",
+      "evening"
+    ],
+    "color_palette": [
+      "ivory",
+      "black",
+      "gold buttons"
+    ],
+    "in_stock": true,
+    "custom_tailoring_available": false,
+    "image_path": "data/images/image9.jpeg",
+    "description": "Cropped structured jacket that layers cleanly over dresses, camisoles, or tailored trousers.",
+    "size_chart_cm": {
+      "S": {
+        "chest": 88,
+        "waist": 72,
+        "hip": 96
+      },
+      "M": {
+        "chest": 94,
+        "waist": 78,
+        "hip": 102
+      },
+      "L": {
+        "chest": 100,
+        "waist": 84,
+        "hip": 108
+      }
+    }
+  },
+  {
+    "id": "CF-010",
+    "name": "Lightweight Poplin Trench Duster",
+    "category": "outerwear",
+    "price": 29500,
+    "currency": "NGN",
+    "fabric": "Crisp Cotton Poplin",
+    "stretch": "none",
+    "occasion": [
+      "office",
+      "travel",
+      "smart casual",
+      "brunch"
+    ],
+    "color_palette": [
+      "olive green",
+      "stone"
+    ],
+    "in_stock": true,
+    "custom_tailoring_available": true,
+    "image_path": "data/images/image10.jpeg",
+    "description": "Breathable unlined duster coat with roll-tab sleeves and waist belt suited for warm climates and air-conditioned spaces.",
+    "size_chart_cm": {
+      "S": {
+        "chest": 90,
+        "waist": 76,
+        "hip": 100
+      },
+      "M": {
+        "chest": 96,
+        "waist": 82,
+        "hip": 106
+      },
+      "L": {
+        "chest": 102,
+        "waist": 88,
+        "hip": 112
+      }
+    }
+  },
+  {
+    "id": "CF-011",
+    "name": "Woven Raffia Top-Handle Tote",
+    "category": "bag",
+    "price": 15000,
+    "currency": "NGN",
+    "fabric": "Handwoven Raffia & Vegan Leather Trim",
+    "stretch": "none",
+    "occasion": [
+      "brunch",
+      "garden party",
+      "travel",
+      "casual"
+    ],
+    "color_palette": [
+      "natural straw",
+      "tan"
+    ],
+    "in_stock": true,
+    "custom_tailoring_available": false,
+    "image_path": "data/images/image11.jpeg",
+    "description": "Spacious structured tote sized for sunglasses, a small tablet, pouch, and daily essentials.",
+    "size_chart_cm": {}
+  },
+  {
+    "id": "CF-012",
+    "name": "Pointed Slingback Kitten Heels",
+    "category": "footwear",
+    "price": 19000,
+    "currency": "NGN",
+    "fabric": "Smooth Vegan Leather",
+    "stretch": "low",
+    "occasion": [
+      "office",
+      "evening",
+      "dinner date",
+      "semi-formal"
+    ],
+    "color_palette": [
+      "black",
+      "silver"
+    ],
+    "in_stock": false,
+    "custom_tailoring_available": false,
+    "image_path": "data/images/image12.jpeg",
+    "description": "Low 1.5-inch slingback pumps with cushioned insoles for all-day wear.",
+    "size_chart_cm": {}
+  }
+]
