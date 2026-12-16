@@ -20,7 +20,7 @@
     ],
     "in_stock": true,
     "custom_tailoring_available": true,
-    "image_path": "data/images/image1.jpeg",
+    "image_path": "data/images/Ankara Midi Dress.jpeg",
     "description": "Structured A-line Ankara midi dress with a fitted bodice, puff sleeves, and concealed back zip.",
     "size_chart_cm": {
       "S": {
@@ -61,7 +61,7 @@
     ],
     "in_stock": true,
     "custom_tailoring_available": true,
-    "image_path": "data/images/image2.jpeg",
+    "image_path": "data/images/Floral Organza Dress.jpeg",
     "description": "Flowy sheer floral organza midi dress with a sweetheart neckline and lined bodice.",
     "size_chart_cm": {
       "S": {
@@ -101,7 +101,7 @@
     ],
     "in_stock": true,
     "custom_tailoring_available": false,
-    "image_path": "data/images/image3.jpeg",
+    "image_path": "data/images/Structured Gold Beaded Clutch.jpeg",
     "description": "Compact evening clutch with detachable chain strap that pairs effortlessly with warm and jewel-toned outfits.",
     "size_chart_cm": {}
   },
@@ -126,7 +126,7 @@
     ],
     "in_stock": true,
     "custom_tailoring_available": false,
-    "image_path": "data/images/image4.jpeg",
+    "image_path": "data/images/Nude Block-Heel Strappy Sandals.jpeg",
     "description": "Comfortable 2.5-inch block-heel sandals designed for outdoor and indoor events.",
     "size_chart_cm": {}
   },
@@ -151,7 +151,7 @@
     ],
     "in_stock": true,
     "custom_tailoring_available": true,
-    "image_path": "data/images/image5.jpeg",
+    "image_path": "data/images/Adire & Asoke Two-Piece Co-ord Set.jpeg",
     "description": "Cropped boxy top paired with a high-waisted wide-leg trouser with side pockets.",
     "size_chart_cm": {
       "S": {
@@ -196,7 +196,7 @@
     ],
     "in_stock": true,
     "custom_tailoring_available": true,
-    "image_path": "data/images/image6.jpeg",
+    "image_path": "data/images/Linen Blend Blazer & Skirt Two-Piece.jpeg",
     "description": "Single-breasted tailored blazer with a matching straight midi skirt for warm-weather workdays or daytime events.",
     "size_chart_cm": {
       "S": {
@@ -236,7 +236,7 @@
     ],
     "in_stock": true,
     "custom_tailoring_available": false,
-    "image_path": "data/images/image7.jpeg",
+    "image_path": "data/images/Ribbed Knit Crop & Midi Skirt Set.jpeg",
     "description": "Form-hugging ribbed knit set with a scoop-neck short-sleeve top and high-waist column midi skirt.",
     "size_chart_cm": {
       "S": {
@@ -276,7 +276,7 @@
     ],
     "in_stock": true,
     "custom_tailoring_available": true,
-    "image_path": "data/images/image8.jpeg",
+    "image_path": "data/images/Satin Wrap Maxi Dress.jpeg",
     "description": "Fluid floor-sweeping satin wrap dress with adjustable waist tie and bishop sleeves.",
     "size_chart_cm": {
       "S": {
@@ -317,7 +317,7 @@
     ],
     "in_stock": true,
     "custom_tailoring_available": false,
-    "image_path": "data/images/image9.jpeg",
+    "image_path": "data/images/Cropped Boucle Jacket.jpeg",
     "description": "Cropped structured jacket that layers cleanly over dresses, camisoles, or tailored trousers.",
     "size_chart_cm": {
       "S": {
@@ -357,7 +357,7 @@
     ],
     "in_stock": true,
     "custom_tailoring_available": true,
-    "image_path": "data/images/image10.jpeg",
+    "image_path": "data/images/Lightweight Poplin Trench Duster.jpeg",
     "description": "Breathable unlined duster coat with roll-tab sleeves and waist belt suited for warm climates and air-conditioned spaces.",
     "size_chart_cm": {
       "S": {
@@ -397,7 +397,7 @@
     ],
     "in_stock": true,
     "custom_tailoring_available": false,
-    "image_path": "data/images/image11.jpeg",
+    "image_path": "data/images/Woven Raffia Top-Handle Tote.jpeg",
     "description": "Spacious structured tote sized for sunglasses, a small tablet, pouch, and daily essentials.",
     "size_chart_cm": {}
   },
@@ -421,7 +421,7 @@
     ],
     "in_stock": false,
     "custom_tailoring_available": false,
-    "image_path": "data/images/image12.jpeg",
+    "image_path": "data/images/Pointed Slingback Kitten Heels.jpeg",
     "description": "Low 1.5-inch slingback pumps with cushioned insoles for all-day wear.",
     "size_chart_cm": {}
   }

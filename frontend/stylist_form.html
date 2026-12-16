@@ -213,6 +213,80 @@
     </div>
   </section>
 
+  <!-- Size Chart & Measurement Guide Modal -->
+  <div id="size-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="size-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.2rem;">ATELIER FIT REFERENCE</span>
+          <h3 id="size-modal-title">Cyhara Size Chart &amp; Measurement Guide</h3>
+        </div>
+        <button type="button" id="size-modal-close" class="drawer-close" aria-label="Close size guide">&times;</button>
+      </div>
+
+      <div class="size-table-wrap">
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Chest (cm)</th>
+              <th>Waist (cm)</th>
+              <th>Hip (cm)</th>
+              <th>Shoulder (cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>XS</strong></td>
+              <td>78 – 82</td>
+              <td>60 – 64</td>
+              <td>86 – 90</td>
+              <td>36 – 37</td>
+            </tr>
+            <tr>
+              <td><strong>S</strong></td>
+              <td>83 – 88</td>
+              <td>65 – 70</td>
+              <td>91 – 96</td>
+              <td>37 – 38</td>
+            </tr>
+            <tr>
+              <td><strong>M</strong></td>
+              <td>89 – 95</td>
+              <td>71 – 77</td>
+              <td>97 – 103</td>
+              <td>38 – 40</td>
+            </tr>
+            <tr>
+              <td><strong>L</strong></td>
+              <td>96 – 103</td>
+              <td>78 – 85</td>
+              <td>104 – 111</td>
+              <td>40 – 42</td>
+            </tr>
+            <tr>
+              <td><strong>XL</strong></td>
+              <td>104 – 112</td>
+              <td>86 – 95</td>
+              <td>112 – 120</td>
+              <td>42 – 44</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="measure-tips">
+        <strong>How to Measure &amp; Keyboard Shortcuts:</strong>
+        <ul>
+          <li><strong>Chest &amp; Hip:</strong> Measure horizontally around the fullest part with tape parallel to the floor.</li>
+          <li><strong>Waist:</strong> Measure around your natural narrowest waist crease without pulling tight.</li>
+          <li><strong>Photo tip:</strong> Stand facing the camera with full head-to-toe visibility and enter your height in cm.</li>
+          <li><strong>Shortcuts:</strong> Press <code>Alt + S</code> to focus the styling brief, <code>Alt + W</code> to toggle Saved Edit, or <code>Esc</code> to close modals/drawers.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <!-- Main AI Fit Studio Workspace -->
   <main id="studio" class="workspace">
     <!-- Left Column: Styling Brief & Vision Upload -->
@@ -374,6 +448,14 @@
     </div>
   </aside>
   <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+  <div class="nav-actions">
+        <button type="button" id="size-guide-btn" class="nav-size-btn">Size Guide</button>
+        <button type="button" id="wishlist-toggle" class="wishlist-pill" aria-label="Open saved lookbook">
+          <span>Saved Edit</span>
+          <span id="wishlist-count" class="count-badge">0</span>
+        </button>
+    </div>
 
   <footer class="site-footer">
     <div class="footer-inner">
